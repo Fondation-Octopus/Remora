@@ -24,29 +24,6 @@ The [Octopus Foundation](https://www.octopusfoundation.org) develops Remora. Thi
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph Tag["Remora tag"]
-        direction TB
-        subgraph Logger["Data logger (2 x 18650)"]
-            Pi["Raspberry Pi Zero 2 W"]
-            Cam["Camera Module 3 Wide"]
-            Bar30["Bar30 pressure/temperature"]
-            IMU["ICM20948 IMU"]
-            Cam --> Pi
-            Bar30 -- I2C --> Pi
-            IMU -- I2C --> Pi
-        end
-        subgraph Locator["Locator (LiPo 1000 mAh)"]
-            Linkit["Linkit board<br/>Argos + GNSS"]
-            Feather["Feather M0 RFM96<br/>LoRa 434 MHz"]
-            Linkit -- "I2C + wake line" --> Feather
-        end
-    end
-    Linkit -. "Argos satellites" .-> CLS["CLS / Argos web portal"]
-    Feather -. "LoRa" .-> RX["Handheld receiver<br/>+ Yagi antenna"]
-```
-
 The tag has two independent electrical systems behind one front switch:
 
 - **Data logger**: a Raspberry Pi Zero 2 W records video from the camera and logs depth, temperature and motion. You set it up over Wi-Fi (VNC) before deployment and download the data over SFTP after recovery.
@@ -137,7 +114,3 @@ Details in [LICENSE.md](LICENSE.md).
 - Philippe Henry, Octopus Foundation: marine engineering expertise
 - Sébastien Rousseau, Octopus Foundation: marine engineering and waterproofing expertise
 - Josh Witzmann, Wildlife Sense: tests and field deployments in the Argostoli lagoon
-
-<p align="center">
-  <a href="https://www.octopusfoundation.org"><img src="docs/images/octopus-foundation-logo.png" alt="Octopus Foundation" width="120"></a>
-</p>
