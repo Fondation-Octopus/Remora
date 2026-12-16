@@ -1,0 +1,13 @@
+# CAD source files are not published (STL only)
+*.skp
+*.skb
+*.step
+*.stp
+*.ai
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+# Python
+__pycache__/
+*.pyc

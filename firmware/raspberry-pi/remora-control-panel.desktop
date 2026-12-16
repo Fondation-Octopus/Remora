@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Remora Control Panel
+Comment=Camera and sensor control panel of the Remora tag
+Exec=python3 /home/pi/control_panel.py
+Icon=camera-photo
+Terminal=false
+Categories=Utility;
